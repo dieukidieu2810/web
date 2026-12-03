@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đăng nhập - Live Chat</title>
+<style>:root{--bg:#f3f6f5;--card:#fff;--ink:#14282a;--mut:#5f7476;--line:#dbe4e3;--acc:#0b7a75;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a1b;--card:#162526;--ink:#e6f0ef;--mut:#92a9aa;--line:#26393a;--acc:#3fc1b8;color-scheme:dark}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;width:min(360px,92vw)}
+h1{margin:0 0 4px;font-size:22px}p{color:var(--mut);margin:0 0 16px}
+label{display:block;margin:12px 0 4px;font-size:13px;color:var(--mut)}
+input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box}
+button{width:100%;margin-top:18px;padding:11px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+a{color:var(--acc);cursor:pointer}#err{color:#c2410c;margin-top:12px;min-height:1em}.r{display:none}</style></head><body>
+<form id="f"><h1 id="h">Đăng nhập</h1><p>Live chat và thống kê truy cập cho website của bạn.</p>
+<label for="u">Tên đăng nhập</label><input id="u" autocomplete="username" required>
+<label for="p">Mật khẩu</label><input id="p" type="password" autocomplete="current-password" required>
+<div class="r" id="dm"><label for="d">Tên miền website</label><input id="d" placeholder="vidu.com"></div>
+<button id="b">Đăng nhập</button><div id="err"></div>
+<p style="margin:12px 0 0"><a id="sw">Chưa có tài khoản? Đăng ký</a></p></form>
+<script>
+var reg=false,$=function(i){return document.getElementById(i)};
+fetch('/api/me').then(function(r){if(r.ok)location='/dashboard.html'});
+$('sw').onclick=function(){reg=!reg;$('h').textContent=reg?'Đăng ký':'Đăng nhập';$('b').textContent=reg?'Tạo tài khoản':'Đăng nhập';$('dm').style.display=reg?'block':'none';$('sw').textContent=reg?'Đã có tài khoản? Đăng nhập':'Chưa có tài khoản? Đăng ký'};
+$('f').onsubmit=function(e){e.preventDefault();
+fetch(reg?'/api/register':'/api/login',{method:'POST',body:JSON.stringify({username:$('u').value,password:$('p').value,domain:$('d').value})})
+.then(function(r){return r.json()}).then(function(j){if(j.error)$('err').textContent=j.error;else location='/dashboard.html'})};
+</script></body></html>
